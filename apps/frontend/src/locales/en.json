@@ -1,0 +1,75 @@
+{
+  "app": {
+    "name": "TEKUP Admission System",
+    "description": "AI-Based Admission and Academic Equivalence Processing"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "applications": "Applications",
+    "documents": "Documents",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "welcome": "Welcome, {{name}}"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalApplications": "Total Applications",
+    "pendingReview": "Pending Review",
+    "approved": "Approved",
+    "recentActivity": "Recent Activity"
+  },
+  "applications": {
+    "title": "Applications",
+    "new": "New Application",
+    "search": "Search applications...",
+    "filter": {
+      "all": "All",
+      "highConfidence": "High Confidence",
+      "mediumConfidence": "Medium Confidence",
+      "lowConfidence": "Low Confidence",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "table": {
+      "id": "ID",
+      "applicant": "Applicant",
+      "institution": "Institution",
+      "program": "Program",
+      "confidence": "Confidence",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    }
+  },
+  "documents": {
+    "title": "Documents",
+    "upload": "Upload Document",
+    "dropzone": "Drag and drop files here, or click to select",
+    "supported": "Supported formats: PDF, PNG, JPG",
+    "processing": "Processing...",
+    "processed": "Processed",
+    "failed": "Failed"
+  },
+  "confidence": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "confirm": "Confirm",
+    "noData": "No data available"
+  }
+}

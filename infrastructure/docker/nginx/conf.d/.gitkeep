@@ -1,0 +1,2 @@
+# Additional server configurations can be added here
+# This directory is mounted as /etc/nginx/conf.d/

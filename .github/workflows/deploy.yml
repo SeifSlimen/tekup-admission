@@ -1,0 +1,113 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to deploy to"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: ${{ github.repository }}
+
+jobs:
+  # ===================
+  # Pre-deploy Checks
+  # ===================
+  pre-deploy:
+    name: Pre-deploy Checks
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Verify images exist
+        run: |
+          echo "Verifying Docker images exist in registry..."
+          echo "Environment: ${{ github.event.inputs.environment }}"
+          echo "Registry: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}"
+          # Add actual image verification when images are built
+
+      - name: Run smoke tests
+        run: |
+          echo "Running pre-deployment smoke tests..."
+          # Add smoke test commands here
+
+  # ===================
+  # Deploy
+  # ===================
+  deploy:
+    name: Deploy to ${{ github.event.inputs.environment }}
+    runs-on: ubuntu-latest
+    needs: pre-deploy
+    environment: ${{ github.event.inputs.environment }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to ${{ github.event.inputs.environment }}
+        run: |
+          echo "🚀 Deploying to ${{ github.event.inputs.environment }}..."
+          
+          # Placeholder for actual deployment commands
+          # Options:
+          # 1. SSH to server and docker-compose pull/up
+          # 2. kubectl apply for Kubernetes
+          # 3. Cloud-specific deployment (AWS ECS, GCP Cloud Run, etc.)
+          
+          echo "Deployment target: ${{ github.event.inputs.environment }}"
+          echo "Commit SHA: ${{ github.sha }}"
+          
+          # Example SSH deployment (uncomment and configure when ready):
+          # ssh ${{ secrets.DEPLOY_HOST }} << 'EOF'
+          #   cd /opt/tekup-admission
+          #   docker-compose pull
+          #   docker-compose up -d
+          #   docker-compose exec -T api alembic upgrade head
+          # EOF
+
+      - name: Run health checks
+        run: |
+          echo "Running post-deployment health checks..."
+          # Add health check commands here
+          # Example:
+          # curl -f https://${{ github.event.inputs.environment }}.tekup-admission.com/health
+
+      - name: Notify deployment success
+        if: success()
+        run: |
+          echo "✅ Deployment to ${{ github.event.inputs.environment }} successful!"
+          # Add Slack/Discord notification here if desired
+
+  # ===================
+  # Post-deploy
+  # ===================
+  post-deploy:
+    name: Post-deploy Tasks
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: success() && github.event.inputs.environment == 'production'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create release tag
+        run: |
+          echo "Creating release tag for production deployment..."
+          # git tag -a "release-$(date +%Y%m%d-%H%M%S)" -m "Production release"
+          # git push origin --tags
+
+      - name: Generate release notes
+        run: |
+          echo "Generating release notes..."
+          echo "Deployed commit: ${{ github.sha }}"
+          echo "Deployed at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

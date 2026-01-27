@@ -1,0 +1,22 @@
+# Development overrides for docker-compose
+# Enables hot-reload and development features
+
+version: "3.8"
+
+services:
+  api:
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+
+  ai-worker:
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8001 --reload
+    environment:
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+
+  frontend:
+    command: npm run dev -- --host 0.0.0.0
+    environment:
+      - NODE_ENV=development

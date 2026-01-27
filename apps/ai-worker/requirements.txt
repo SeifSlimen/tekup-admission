@@ -1,0 +1,43 @@
+# FastAPI and web framework
+fastapi>=0.109.0,<0.110.0
+uvicorn[standard]>=0.27.0,<0.28.0
+python-multipart>=0.0.6,<0.1.0
+httpx>=0.26.0,<0.27.0
+
+# OCR
+paddleocr>=2.7.0,<3.0.0
+paddlepaddle>=2.5.0,<3.0.0
+pdf2image>=1.16.3,<2.0.0
+Pillow>=10.2.0,<11.0.0
+
+# ML / Embeddings
+sentence-transformers>=2.2.2,<3.0.0
+numpy>=1.26.3,<2.0.0
+scipy>=1.12.0,<2.0.0
+
+# Database (for direct vector operations)
+pgvector>=0.2.4,<0.3.0
+asyncpg>=0.29.0,<0.30.0
+sqlalchemy>=2.0.25,<2.1.0
+
+# Redis (for task queue)
+redis>=5.0.1,<6.0.0
+
+# MinIO / S3 (for document storage)
+minio>=7.2.3,<8.0.0
+
+# Validation
+pydantic>=2.5.3,<3.0.0
+pydantic-settings>=2.1.0,<3.0.0
+
+# Utilities
+python-dotenv>=1.0.0,<2.0.0
+structlog>=24.1.0,<25.0.0
+
+# Testing
+pytest>=7.4.4,<8.0.0
+pytest-asyncio>=0.23.3,<0.24.0
+pytest-cov>=4.1.0,<5.0.0
+
+# Development
+ruff>=0.1.13,<0.2.0

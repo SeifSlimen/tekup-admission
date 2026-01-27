@@ -1,0 +1,75 @@
+{
+  "app": {
+    "name": "Système d'Admission TEKUP",
+    "description": "Traitement des admissions et équivalences académiques basé sur l'IA"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "applications": "Candidatures",
+    "documents": "Documents",
+    "settings": "Paramètres",
+    "logout": "Déconnexion"
+  },
+  "auth": {
+    "login": "Connexion",
+    "logout": "Déconnexion",
+    "welcome": "Bienvenue, {{name}}"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "totalApplications": "Total des candidatures",
+    "pendingReview": "En attente de révision",
+    "approved": "Approuvées",
+    "recentActivity": "Activité récente"
+  },
+  "applications": {
+    "title": "Candidatures",
+    "new": "Nouvelle candidature",
+    "search": "Rechercher des candidatures...",
+    "filter": {
+      "all": "Toutes",
+      "highConfidence": "Confiance élevée",
+      "mediumConfidence": "Confiance moyenne",
+      "lowConfidence": "Confiance faible",
+      "pending": "En attente",
+      "approved": "Approuvées",
+      "rejected": "Rejetées"
+    },
+    "table": {
+      "id": "ID",
+      "applicant": "Candidat",
+      "institution": "Institution",
+      "program": "Programme",
+      "confidence": "Confiance",
+      "status": "Statut",
+      "date": "Date",
+      "actions": "Actions"
+    }
+  },
+  "documents": {
+    "title": "Documents",
+    "upload": "Télécharger un document",
+    "dropzone": "Glissez et déposez les fichiers ici, ou cliquez pour sélectionner",
+    "supported": "Formats supportés: PDF, PNG, JPG",
+    "processing": "Traitement en cours...",
+    "processed": "Traité",
+    "failed": "Échec"
+  },
+  "confidence": {
+    "high": "Élevée",
+    "medium": "Moyenne",
+    "low": "Faible"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "view": "Voir",
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite",
+    "success": "Succès",
+    "confirm": "Confirmer",
+    "noData": "Aucune donnée disponible"
+  }
+}
