@@ -242,6 +242,7 @@ class Match(Base):
     Represents a match between extracted data and reference data.
 
     Links extractions to reference entities with similarity scores.
+    Supports Phase 4 semantic matching with reference courses.
     """
 
     __tablename__ = "matches"
@@ -270,6 +271,18 @@ class Match(Base):
     )
     matched_value: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
+    # Phase 4: Semantic matching to reference courses
+    matched_course_id: Mapped[Optional[UUID]] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("app.reference_courses.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    manual_override_course_id: Mapped[Optional[UUID]] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("app.reference_courses.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+
     # Scoring
     similarity_score: Mapped[float] = mapped_column(Float, nullable=False)
     combined_confidence: Mapped[float] = mapped_column(Float, nullable=False)
@@ -279,6 +292,11 @@ class Match(Base):
         index=True,
     )
 
+    # Phase 4: Explainable confidence components (Section 6.4)
+    score_ocr: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    score_semantic: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    score_history: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+
     # Alternative matches (top-k)
     alternatives: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
 
@@ -287,6 +305,11 @@ class Match(Base):
     validated_by: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     validated_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     validation_notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+
+    # Phase 4: Verification tracking (separate from validation)
+    is_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
+    verified_by: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    verified_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # Correction tracking
     was_corrected: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)

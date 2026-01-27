@@ -3,6 +3,11 @@
 Revision ID: 003
 Revises: 002
 Create Date: 2026-01-27
+
+This migration adds:
+- reference_courses: Curriculum metadata for matching
+- reference_course_embeddings: pgvector 384-dim embeddings
+- Additional columns to existing matches table for course matching
 """
 
 from alembic import op
@@ -81,35 +86,84 @@ def upgrade() -> None:
         WITH (lists = 100);
     """)
 
-    # Matches table for storing match results
-    op.create_table(
+    # Add matched_course_id FK to existing matches table (created in 001)
+    op.add_column(
         "matches",
-        sa.Column("id", sa.UUID(), primary_key=True, server_default=sa.text("gen_random_uuid()")),
-        sa.Column("extraction_id", sa.UUID(), sa.ForeignKey("app.extractions.id", ondelete="CASCADE"), nullable=False),
-        sa.Column("matched_course_id", sa.UUID(), sa.ForeignKey("app.reference_courses.id", ondelete="SET NULL"), nullable=True),
-        sa.Column("alternatives", sa.JSON(), nullable=True, comment="Top-k alternative matches"),
-        # Confidence components (explainable - Section 6.4)
-        sa.Column("score_ocr", sa.Float(), nullable=True, comment="OCR quality score 0-100"),
-        sa.Column("score_semantic", sa.Float(), nullable=True, comment="Cosine similarity score 0-100"),
-        sa.Column("score_history", sa.Float(), nullable=True, comment="Historical accuracy boost 0-100"),
-        sa.Column("confidence", sa.Float(), nullable=False, comment="Combined confidence 0-100"),
-        sa.Column("confidence_tier", sa.String(20), nullable=False, comment="HIGH, MEDIUM, LOW"),
-        # Review tracking
-        sa.Column("is_verified", sa.Boolean(), nullable=False, server_default=sa.text("false")),
-        sa.Column("verified_by", sa.UUID(), sa.ForeignKey("app.users.id", ondelete="SET NULL"), nullable=True),
-        sa.Column("verified_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("manual_override_course_id", sa.UUID(), sa.ForeignKey("app.reference_courses.id", ondelete="SET NULL"), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.text("now()")),
-        sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.text("now()")),
+        sa.Column(
+            "matched_course_id",
+            sa.UUID(),
+            sa.ForeignKey("app.reference_courses.id", ondelete="SET NULL"),
+            nullable=True,
+            comment="FK to reference_courses for semantic matching",
+        ),
         schema="app",
     )
 
-    op.create_index("ix_matches_extraction_id", "matches", ["extraction_id"], schema="app")
-    op.create_index("ix_matches_confidence_tier", "matches", ["confidence_tier"], schema="app")
+    # Add confidence score components (explainable scoring - Section 6.4)
+    op.add_column(
+        "matches",
+        sa.Column("score_ocr", sa.Float(), nullable=True, comment="OCR quality score 0-100"),
+        schema="app",
+    )
+    op.add_column(
+        "matches",
+        sa.Column("score_semantic", sa.Float(), nullable=True, comment="Cosine similarity score 0-100"),
+        schema="app",
+    )
+    op.add_column(
+        "matches",
+        sa.Column("score_history", sa.Float(), nullable=True, comment="Historical accuracy boost 0-100"),
+        schema="app",
+    )
+
+    # Add manual override FK
+    op.add_column(
+        "matches",
+        sa.Column(
+            "manual_override_course_id",
+            sa.UUID(),
+            sa.ForeignKey("app.reference_courses.id", ondelete="SET NULL"),
+            nullable=True,
+            comment="Admin manual course override",
+        ),
+        schema="app",
+    )
+
+    # Add verification tracking (is_verified instead of is_validated for consistency)
+    op.add_column(
+        "matches",
+        sa.Column("is_verified", sa.Boolean(), nullable=False, server_default=sa.text("false")),
+        schema="app",
+    )
+    op.add_column(
+        "matches",
+        sa.Column("verified_by", sa.String(100), nullable=True, comment="Keycloak user ID"),
+        schema="app",
+    )
+    op.add_column(
+        "matches",
+        sa.Column("verified_at", sa.DateTime(timezone=True), nullable=True),
+        schema="app",
+    )
+
+    # Create index for verification status
     op.create_index("ix_matches_is_verified", "matches", ["is_verified"], schema="app")
 
 
 def downgrade() -> None:
-    op.drop_table("matches", schema="app")
+    # Remove indexes
+    op.drop_index("ix_matches_is_verified", table_name="matches", schema="app")
+
+    # Remove added columns from matches
+    op.drop_column("matches", "verified_at", schema="app")
+    op.drop_column("matches", "verified_by", schema="app")
+    op.drop_column("matches", "is_verified", schema="app")
+    op.drop_column("matches", "manual_override_course_id", schema="app")
+    op.drop_column("matches", "score_history", schema="app")
+    op.drop_column("matches", "score_semantic", schema="app")
+    op.drop_column("matches", "score_ocr", schema="app")
+    op.drop_column("matches", "matched_course_id", schema="app")
+
+    # Drop new tables
     op.drop_table("reference_course_embeddings", schema="app")
     op.drop_table("reference_courses", schema="app")
