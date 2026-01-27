@@ -319,6 +319,14 @@ class Match(Base):
         nullable=True,
     )
 
+    # Phase 5: Correction Memory integration
+    audit_selected: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
+    correction_applied_id: Mapped[Optional[UUID]] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("app.corrections.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+
     # Relationship
     document: Mapped["Document"] = relationship("Document", back_populates="matches")
 
