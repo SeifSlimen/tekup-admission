@@ -5,8 +5,22 @@ This package contains the document processing pipeline:
 - preprocess: Image quality checks and preprocessing
 - ocr: PaddleOCR table extraction
 - output: Extraction result schema and persistence
+- matching: Semantic matching with pgvector
+- confidence: Confidence scoring and tiering
 """
 
+from app.pipeline.confidence import (
+    ConfidenceBreakdown,
+    ConfidenceScorer,
+    ConfidenceTier,
+    get_confidence_scorer,
+)
+from app.pipeline.matching import (
+    MatchCandidate,
+    MatchingService,
+    MatchResult,
+    get_matching_service,
+)
 from app.pipeline.normalize import (
     DocumentNormalizer,
     NormalizedPage,
@@ -51,4 +65,14 @@ __all__ = [
     "ExtractionResult",
     "ExtractionRow",
     "PageExtraction",
+    # Matching
+    "MatchingService",
+    "MatchResult",
+    "MatchCandidate",
+    "get_matching_service",
+    # Confidence
+    "ConfidenceScorer",
+    "ConfidenceBreakdown",
+    "ConfidenceTier",
+    "get_confidence_scorer",
 ]

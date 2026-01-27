@@ -99,6 +99,9 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = "paraphrase-multilingual-MiniLM-L12-v2"
     EMBEDDING_DIMENSION: int = 384
 
+    # Matching Settings
+    MATCH_TOP_K: int = 5  # Top-k candidates from pgvector
+
     # Confidence Thresholds
     CONFIDENCE_HIGH_THRESHOLD: float = 0.85
     CONFIDENCE_MEDIUM_THRESHOLD: float = 0.60

@@ -4,7 +4,7 @@ API v1 Router - Aggregates all route modules.
 
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import admin, applications, auth, documents, health, matching
+from app.api.v1.endpoints import admin, applications, auth, curriculum, documents, health, matching
 
 api_router = APIRouter()
 
@@ -36,6 +36,12 @@ api_router.include_router(
     matching.router,
     prefix="/matching",
     tags=["Matching"],
+)
+
+api_router.include_router(
+    curriculum.router,
+    prefix="/curriculum",
+    tags=["Curriculum"],
 )
 
 api_router.include_router(
