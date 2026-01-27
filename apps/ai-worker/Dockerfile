@@ -9,7 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install system dependencies for PaddleOCR
+# Install system dependencies for PaddleOCR and pdf2image
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     libgl1-mesa-glx \
@@ -18,6 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxext6 \
     libxrender-dev \
     libgomp1 \
+    poppler-utils \
     && rm -rf /var/lib/apt/lists/*
 
 # Development stage
@@ -31,7 +32,9 @@ COPY . .
 
 EXPOSE 8001
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001", "--reload"]
+# Default to worker mode in development
+# Use --mode api for API mode
+CMD ["python", "-m", "app.main", "--mode", "worker"]
 
 # Production stage
 FROM base as production
@@ -54,4 +57,5 @@ USER appuser
 
 EXPOSE 8001
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "2"]
+# Default to worker mode in production
+CMD ["python", "-m", "app.main", "--mode", "worker"]
