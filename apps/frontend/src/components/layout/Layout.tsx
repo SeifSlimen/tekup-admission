@@ -9,6 +9,8 @@ import {
   LogOut,
   Menu,
   Globe,
+  ClipboardCheck,
+  BarChart3,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -27,8 +29,17 @@ export function Layout({ children }: LayoutProps) {
     { path: '/', icon: LayoutDashboard, label: t('nav.dashboard') },
     { path: '/applications', icon: FileText, label: t('nav.applications') },
     { path: '/documents', icon: Upload, label: t('nav.documents') },
+    { path: '/validation', icon: ClipboardCheck, label: t('nav.validation', 'Validation Queue') },
+    { path: '/reports', icon: BarChart3, label: t('nav.reports', 'Reports') },
     { path: '/settings', icon: Settings, label: t('nav.settings') },
   ]
+
+  const isActivePath = (itemPath: string) => {
+    if (itemPath === '/') {
+      return location.pathname === '/'
+    }
+    return location.pathname.startsWith(itemPath)
+  }
 
   const toggleLanguage = () => {
     const newLang = i18n.language === 'en' ? 'fr' : 'en'
@@ -54,7 +65,7 @@ export function Layout({ children }: LayoutProps) {
               to={item.path}
               className={cn(
                 'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
-                location.pathname === item.path
+                isActivePath(item.path)
                   ? 'bg-primary text-primary-foreground'
                   : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
               )}

@@ -59,3 +59,9 @@ api_router.include_router(
     tags=["Corrections"],
 )
 
+api_router.include_router(
+    admin.router,
+    prefix="/admin",
+    tags=["Admin"],
+)
+
