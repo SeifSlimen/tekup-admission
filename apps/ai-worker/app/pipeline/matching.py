@@ -121,11 +121,12 @@ class MatchingService:
 
     async def _get_curriculum_count(self) -> int:
         """Get count of active courses in curriculum."""
-        query = """
+        from sqlalchemy import text
+        query = text("""
             SELECT COUNT(*) as cnt
             FROM app.reference_courses
             WHERE is_active = true
-        """
+        """)
         async with self.database._engine.begin() as conn:
             result = await conn.execute(query)
             row = result.fetchone()
@@ -143,27 +144,28 @@ class MatchingService:
         Returns:
             List of MatchCandidates ordered by similarity
         """
-        # Convert embedding to pgvector format
-        embedding_str = "[" + ",".join(str(x) for x in embedding) + "]"
+        from sqlalchemy import text
 
-        # Cosine distance query (1 - similarity, so lower is better)
-        query = f"""
+        # Use parameterized query to avoid SQL injection
+        query = text("""
             SELECT
                 rc.id,
                 rc.title,
                 rc.course_code,
                 rc.program,
-                1 - (rce.embedding <=> '{embedding_str}'::vector) as similarity
+                1 - (rce.embedding <=> :embedding::vector) as similarity
             FROM app.reference_course_embeddings rce
             JOIN app.reference_courses rc ON rc.id = rce.course_id
             WHERE rc.is_active = true
-            ORDER BY rce.embedding <=> '{embedding_str}'::vector
-            LIMIT {top_k}
-        """
+            ORDER BY rce.embedding <=> :embedding::vector
+            LIMIT :top_k
+        """)
+
+        # Convert embedding to pgvector format
+        embedding_str = "[" + ",".join(str(x) for x in embedding) + "]"
 
         async with self.database._engine.begin() as conn:
-            from sqlalchemy import text
-            result = await conn.execute(text(query))
+            result = await conn.execute(query, {"embedding": embedding_str, "top_k": top_k})
             rows = result.fetchall()
 
         candidates = []
