@@ -5,7 +5,7 @@ python-multipart>=0.0.6,<0.1.0
 httpx>=0.26.0,<0.27.0
 
 # OCR
-paddleocr>=2.7.0,<3.0.0
+paddleocr>=2.7.0,<4.0.0
 paddlepaddle>=2.5.0,<3.0.0
 pdf2image>=1.16.3,<2.0.0
 Pillow>=10.2.0,<11.0.0
