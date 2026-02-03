@@ -44,7 +44,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push API image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         if: hashFiles('apps/api/Dockerfile') != ''
         with:
           context: ./apps/api
@@ -86,7 +86,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push AI Worker image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         if: hashFiles('apps/ai-worker/Dockerfile') != ''
         with:
           context: ./apps/ai-worker
@@ -128,7 +128,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push Frontend image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         if: hashFiles('apps/frontend/Dockerfile') != ''
         with:
           context: ./apps/frontend
