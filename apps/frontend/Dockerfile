@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:20-alpine as base
+FROM node:25-alpine as base
 
 WORKDIR /app
 
